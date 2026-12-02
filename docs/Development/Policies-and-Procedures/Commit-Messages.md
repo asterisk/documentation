@@ -44,23 +44,43 @@ Since we've moved to a complete GitHub SCM solution, commit messages will automa
 
 GitHub and the Asterisk release process support several commit message trailers that are used to automatically close related issues and to create the release change logs.  The trailer name MUST start on a new line, be followed by a colon and a space (`: `) and each should be separated by a blank line.  If specified at all, the trailers listed below MUST be the last items in the commit message.
 
-/// warning | Unofficial Trailers
-If you specify any other trailers, including ones that were formerly acceptable, they will become part of the official trailer they follow. So, if you insist on adding trailers like `ASTERISK-nnnnn`, `Signed-Off-By` or `Reported-By` they MUST come BEFORE the first of the official trailers.
-///
-
 Current official trailers:
 
-* **Resolves**: To reference a GitHub issue, use a  `Resolves: #<issueid>` trailer.  This causes GitHub to automatically close the issue when the PR is merged, and it adds the commit to the list of issues closed in the release change log.
-* **Fixes**: Synonym for Resolves.  You can use either.
-* **UpgradeNote**: To make users aware of possible breaking changes on update, use an `UpgradeNote: <text>` trailer.
-* **UserNote**: To make users aware of a new feature or significant fix, use a `UserNote: <text>` trailer.
-* **DeveloperNote**: To make developers aware of a new or changed API
-or any other change that might be of interest to those working on Asterisk itself, custom modules, or external apps that integrate with Asterisk, use a `DeveloperNote: <text>` trailer.
+* **Resolves** or **Fixes**: To reference a GitHub issue, use a  `Resolves: #<issueid>` trailer.  This causes GitHub to automatically close the issue when the PR is merged, and it adds the commit to the list of issues closed in the release change log. Example:
+```
+Resolves: #9999
+Fixes: #9999
+```
 
-Any user-affecting change (new feature, change to CLI commands, etc) must be documented with a `UserNote:` trailer.   Any potentially breaking change (change to or new alembic database scripts, change to dialplan application or function arguments, etc.) must be documented with an `UpgradeNote:` trailer.  Any changes to public APIs that might affect external developers must be documented with a `DeveloperNote:` trailer.  These trailers cause special notes to be output in the change log in addition to the full commit message.
+* **UpgradeNote**: Any potentially breaking change (change to or new alembic database scripts, change to dialplan application or function arguments, change to config file, etc.) must be documented with an `UpgradeNote:` trailer. 
+Example:
+```
+UpgradeNote: The "x" option to the SomeApp dialplan application is no longer supported.
+Use the new "y" option instead.
+```
+
+* **UserNote**: Any user-affecting change (new feature, change to CLI commands, etc) must be documented with a `UserNote:` trailer. Example:
+```
+UserNote: A new configuration parameter "abc" has been added to the "xyz.conf" file that does something new.
+```
+
+* **DeveloperNote**: Any changes to public APIs that might affect external developers (new or changed C API or structure, changes to AMI or ARI interfaces, etc) must be documented with a `DeveloperNote:` trailer. Example:
+```
+DeveloperNote: A new "ABC" parameter has been added to the "/channels/create" ARI resource
+which causes the new channel to do something new.
+```
+
+* **Assisted-by**: If an AI/LLM was used as part of the development process, include an `Assisted-by: <agent_name> <version>` trailer.  Example:
+```
+Assisted-by: Claude Opus 5.5
+```
+
+/// warning | Don't put anything after the official trailers!
+Any unrelated text, including unofficial trailers or trailers that were formerly acceptable, will become part of the official trailer they follow. So, if you insist on adding trailers like `ASTERISK-nnnnn`, `Signed-Off-By` or `Reported-By` they MUST come BEFORE the first of the official trailers.
+///
 
 /// warning | Updating Commit Messages
-GitHub only looks in the PR comments for the `Resolves` or `Fixes` trailers not the commit message, however the Asterisk release process only looks in the commit message for the trailers so it's important that they match.  Be aware though, if you subsequently force push the commit after the PR is created, GitHub will NOT automatically update the PR title or the description/first comment from the updated commit so if you've added or changed the `Resolves:` or `Fixes:` trailers in the commit message and forced pushed, you MUST manually edit the PR description/first comment or GitHub won't be able to automatically close any related issues.
+GitHub only looks in the PR description and comments for the `Resolves` or `Fixes` trailers not the commit message, however the Asterisk release process can only look in the commit message for the trailers so it's important that they match.  Be aware though, if you subsequently force push the commit after the PR is created, GitHub will NOT automatically update the PR title or the description/first comment from the updated commit so if you've added or changed the `Resolves:` or `Fixes:` trailers in the commit message and forced pushed, you MUST manually edit the PR description/first comment or GitHub won't be able to automatically close any related issues.
 ///
 
 ## Example complete commit message:

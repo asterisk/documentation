@@ -15,6 +15,7 @@ We are not opposed to the use of AI tools in generating PRs, but require the fol
 * Comply with the coding guidelines including style, conventions, and commit messages
 * Ensure that the commit message contains accurate and correct information about the PR
 * Be upfront about AI usage and summarise what was AI-generated
+* Include an `Assisted-by: <agent_name> <version>` commit message trailer
 * If there are parts you don't fully understand, leave comments on your own PR explaining what steps you took to verify correctness
 * Watch for AI's tendency to generate overly verbose output (comments and code), unnecessary test cases, and incorrect fixes - if you can not explain a fix then it will not be accepted
 * Break down large PRs into smaller ones to make review easier
