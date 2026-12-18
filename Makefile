@@ -13,6 +13,7 @@ JOB_DATE ?= $(shell date +%F)
 SERVE_OPTS ?= -a [::]:8000
 BRANCHES ?=
 BRANCH ?=
+export NO_MKDOCS_2_WARNING=1
 
 -include Makefile.inc
 
