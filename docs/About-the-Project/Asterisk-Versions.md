@@ -27,11 +27,14 @@ The following table shows the release time lines for all releases of Asterisk, i
 | 17.x | Standard | [2019-10-28](http://lists.digium.com/pipermail/asterisk-announce/2019-October/000757.html) | 2020-10-28 | 2021-10-28 | EOL |
 | 18.x | LTS | [2020-10-20](http://lists.digium.com/pipermail/asterisk-announce/2020-October/000791.html) | 2024-10-20 | 2025-10-20 | EOL |
 | 19.x | Standard | 2021-11-02 | 2022-11-02 | 2023-11-02 | EOL |
-| 20.x | LTS | 2022-10-19 | 2026-10-19 | 2027-10-19 | Fully Supported |
-| 21.x | Standard | 2023-10-18 | 2025-10-18 | 2026-10-18 | Security Fix Only (Due to a mistake in scheduling this was supported for 2 years for bug fixes) |
+| 20.x | LTS | 2022-10-19 | 2027-02-28 | 2027-10-19 | Fully Supported [^1^](#fn1) |
+| 21.x | Standard | 2023-10-18 | 2025-10-18 | 2026-10-18 | Security Fix Only [^2^](#fn2) |
 | 22.x | LTS | 2024-10-16 | 2028-10-16 | 2029-10-16 | Fully Supported |
-| 23.x | Standard | 2025-10-15 | 2026-10-15 | 2027-10-15 | Fully Supported |
+| 23.x | Standard | 2025-10-15 | 2027-02-28 | 2027-10-15 | Fully Supported [^1^](#fn1) |
 | 24.x | LTS | 2026-11-05 | 2030-10-15 | 2031-10-15 | Fully Supported |
+
+-  [](){ #fn1 }1: Due to the significant increate in AI driven security avdisory submissions, the Security-Fix-Only date for the branch has been extended.
+-  [](){ #fn2 }2: Due to a mistake in scheduling this was supported for 2 years for bug fixes
 
 New releases of Asterisk will be made roughly once a year, alternating between standard and LTS releases. Within a given release series that is fully supported, bug fix updates are provided roughly every 4 to 6 weeks. For a release series that is receiving only maintenance for security fixes, updates are made on an as needed basis.
 

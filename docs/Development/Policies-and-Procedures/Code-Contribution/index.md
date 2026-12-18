@@ -140,11 +140,13 @@ When you've finished your work and committed, you can create a new pull request 
 #### Cherry Picking
 Unless there are special circumstances, all changes need to be cherry-picked to the currently-supported major version branches.  This is accomplished by adding a special comment to the PR indicating which branches the PR should be cherry-picked to:
 
-```text
+```text title="Example cherry-pick-to entries"
+cherry-pick-to: 24
 cherry-pick-to: 23
 cherry-pick-to: 22
 cherry-pick-to: 20
 ```
+See [Current Active Branches](../Current-Active-Branches) for the official list of current branches.
 
 Each branch must be on a separate line.  When all the PR tests and checks have passed, an Asterisk Core developer will trigger the cherry-pick test process which will look for that comment.  If the commit can't be cherry-picked cleanly to the branches you indicated or the tests fail, none of the commits will be merged.  This is why it's important for you to make sure your commit cherry-picks cleanly before submitting the first pull request.
 
