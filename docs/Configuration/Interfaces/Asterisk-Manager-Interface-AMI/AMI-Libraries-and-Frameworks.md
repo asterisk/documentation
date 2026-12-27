@@ -26,3 +26,4 @@ If you would like to help write this section, please consider
 | CAMI                   | C              | <https://github.com/InterLinked1/cami>                 | AMI         |
 | Asterisk to Go         | Go             | <https://github.com/wenerme/astgo>                     | AMI         |
 | Bami                   | Bash           | <https://github.com/marcelog/Bami>                     | AMI         |
+| asterisk-manager       | Rust           | <https://github.com/gabriellramos/rust-asterisk-manager> | AMI         |
