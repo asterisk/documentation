@@ -8,14 +8,14 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7.0.1
         with:
           fetch-depth: 0
           show-progress: false
 
-      - uses: actions/setup-python@v6
+      - uses: actions/setup-python@v7.1.0
         with:
-          python-version: 3.x
+          python-version: 3.14.4
           cache: 'pip'
       - run: pip install -r requirements.txt
 
@@ -33,7 +33,7 @@ jobs:
       - name: Save Output
         id: save-output-temp
         if: ${{ always() }}
-        uses: actions/upload-artifact@v7
+        uses: actions/upload-artifact@v7.0.2
         with:
           name: docs-output-${{github.event.number}}
           path: |
